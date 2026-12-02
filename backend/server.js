@@ -17,7 +17,7 @@ const db = mysql.createConnection({
 });
 
 
-app.get('/api/bolygok', async (req, res) => {
+app.get('/bolygok', async (req, res) => {
     try {
         const [rows] = await (await db).query(`
             SELECT bolygok.*, bolygo_tipusok.tipus_neve
@@ -34,7 +34,7 @@ app.get('/api/bolygok', async (req, res) => {
 });
 
 
-app.delete('/api/torles/:id', async (req, res) => {
+app.delete('/torles/:id', async (req, res) => {
     try {
         const [result] = await (await db).query(
             'DELETE FROM bolygok WHERE bolygo_id = ?',
@@ -48,7 +48,7 @@ app.delete('/api/torles/:id', async (req, res) => {
 });
 
 
-app.post('/api/ujbolygo', async (req, res) => {
+app.post('/ujbolygo', async (req, res) => {
     try {
         const [result] = await (await db).query(`
             INSERT INTO bolygok
@@ -74,7 +74,7 @@ app.post('/api/ujbolygo', async (req, res) => {
 });
 
 
-app.get('/api/tipusok', async (req, res) => {
+app.get('/tipusok', async (req, res) => {
     try {
         const [rows] = await (await db).query(`
             SELECT tipus_id, tipus_neve
